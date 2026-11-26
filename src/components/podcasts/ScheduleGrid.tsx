@@ -36,6 +36,7 @@ const schedule = [
       { time: '10 :00 AM – 10 :30 AM', show: 'Doble Click',        url: '/podcasts/ahr0chm6ly9mzwvkcy5jyxb0axzhdguuzm0vzg9ibguty2xpy2sv' },
       { time: '3 :00 PM – 3 :30 PM',  show: 'Wax Wednesday vs',     url: '/podcasts/ahr0chm6ly9mzwvkcy5jyxb0axzhdguuzm0vd2f4lw' },
       { time: '7 :00 PM – 8 :30 PM',  show: 'Dance To This Radio', url: '/podcasts/ahr0chm6ly9mzwvkcy5jyxb0axzhdguuzm0vzgfuy2utdg8tdghpcy1yywrpby0v' },
+      { time: '9 :00 PM',             show: 'El Club del Disco',   url: '/podcasts/ahr0chm6ly9mzwvkcy5jyxb0axzhdguuzm0vzwwty2x1yi1kzwwtzglzy28v' },
     ],
   },
 
@@ -75,6 +76,16 @@ const schedule = [
       { time: '11 :00 AM – 11 :30 AM', show: 'Frecuencia 11:11', url: '/podcasts/ahr0chm6ly9mzwvkcy5jyxb0axzhdguuzm0vznjly3vlbmnpys0xmtexlw' },
       { time: '2 :00 PM – 3 :30 PM',   show: 'Verso Per Verso',  url: '/podcasts/ahr0chm6ly9mzwvkcy5jyxb0axzhdguuzm0vdmvyc28tcgvylxzlcnnvlw' },
     ],
+  },
+
+  // ——————————————————— DOMINGO ———————————————————
+  {
+    day: 'DOMINGO',
+    today: false,
+    subtitle: 'Horario de esta semana',
+    blocks: [
+      { time: '2 :00 PM', show: 'El Club del Disco', url: '/podcasts/ahr0chm6ly9mzwvkcy5jyxb0axzhdguuzm0vzwwty2x1yi1kzwwtzglzy28v' },
+    ],
   }
 ];
 
@@ -85,7 +96,7 @@ export default function ScheduleGrid() {
         <h2 className="font-lexend font-semibold text-xl mb-2 uppercase">HORARIO</h2>
         <div className="h-0.5 w-full bg-[#E5754C] my-4" />
 
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-7 gap-2">
           {schedule.map((day) => (
             <div key={day.day} className="group">
               {/* Encabezado del día */}

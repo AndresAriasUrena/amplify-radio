@@ -72,7 +72,7 @@ const PODCAST_LOCAL_IMAGES: { [rssUrl: string]: string } = {
   'https://feeds.captivate.fm/frecuencia-1111/': '/assets/podcast/frecuencia1111.png', // Missing file - will use fallback
   
   'https://feeds.captivate.fm/travesia/': '/assets/podcast/TravesIA.avif',
-  'https://feeds.captivate.fm/el-club-del-disco/': '/assets/placeholder.png',
+  'https://feeds.captivate.fm/el-club-del-disco/': '/assets/podcast/el-club-del-disco.avif',
 
   // HISTORIALES - Menor prioridad
   'https://feeds.captivate.fm/que-intensas1/': '/assets/podcast/que-intensas.avif',
@@ -90,6 +90,7 @@ const PODCAST_LOCAL_IMAGES: { [rssUrl: string]: string } = {
   // 'https://feeds.captivate.fm/divina-suerte/': '/assets/podcast/divina-suerte.avif', // Missing file - will use fallback
 };
 
+// Descripciones quemadas en código: la descripción del podcast NO se toma del feed RSS.
 const PODCAST_DESCRIPTIONS: { [rssUrl: string]: string } = {
   'https://feeds.captivate.fm/la-telaraa/': 'La Telaraña, explorando los vínculos entre el arte y la ciencia. Científicos y artistas destacados construyen a partir de sus diferencias, una telaraña de ideas y pensamientos y nos demuestran que al final todo está entrelazado.',
   'https://feeds.captivate.fm/doble-click/': 'Temas digitales y de tecnología',
@@ -109,8 +110,8 @@ const PODCAST_DESCRIPTIONS: { [rssUrl: string]: string } = {
   'https://feeds.captivate.fm/conexion-220/': 'Noticias y entrevistas con líderes del sector energético.',
   'https://feeds.captivate.fm/frecuencia-1111/': 'Con Marianella Cordero',
   'https://feeds.captivate.fm/verso-per-verso/': 'El lado más real (y perverso) de la escena musical de CR.',
-  'https://feeds.captivate.fm/travesia/': 'aaaaaaa',
-  'https://feeds.captivate.fm/el-club-del-disco/': 'Repaso y analísis de discos completos',
+  'https://feeds.captivate.fm/travesia/': 'TravesIA es un podcast especializado en Inteligencia Artificial, producido y conducido por Javier Brenes Alfaro, consultor estratégico en Inteligencia Artificial y Transformación Digital.',
+  'https://feeds.captivate.fm/el-club-del-disco/': 'En \'El Club del Disco\', por Amplify, comparte álbumes que conoce de memoria y otros que merecen una nueva escucha. Los pone completos, en su orden original, y entre canciones conversa sobre quienes los hicieron, cómo se grabaron y qué estaba pasando cuando salieron. Con datos, recuerdos y el entusiasmo de quien todavía abre un librito de un CD para ver quién grabó las maracas en el track 8.',
   'https://feeds.captivate.fm/que-intensas1/': '¡Qué Intensas! es un sueño de dos amigas Marianne y Ximena. Un espacio libre de juicio y lleno de realidad compartida. Hablamos de los temas más hot de marca personal, transformación, emprendedurismo, necesidades emocionales y profesionales y muchos temas más relevantes para las mujeres que enfrentamos una abrumadora dualidad social y laboral.\n\nEn ¡Qué Intensas! queremos empoderarnos de la palabra “intensa”, una etiqueta que queremos resignificar para impulsar a más mujeres a continuar su camino de desarrollo personal y profesional con determinación y pasión.\n\nCompartimos contenido de valor que hemos coleccionado en nuestros caminos como emprendedoras e invitamos al espacio a personas quienes admiramos y nos impulsan a continuar en nuestro camino de crecimiento, ya que no hay mejor manera de aprender que a través de las experiencias de otros.',
   'https://feeds.captivate.fm/alta-frecuencia-/': 'Es un programa de entrevistas a expertos en diferentes temas relacionados con la salud femenina, nutrición, crecimiento personal y mindfulness, con un enfoque integral, “holístico”. El objetivo es ofrecer contenido de valor e inspiracional para mejorar la calidad de vida, transmitir información valiosa que nos inspire y nos impulse a vibrar alto y mantener nuestra “Alta Frecuencia”.',
   'https://feeds.captivate.fm/movete-en-el-mundo/': 'Movete en el Mundo, es un programa para los viajeros de corazón. El objetivo principal es brindar información útil sobre tips de viaje, consejos, entrevistas con expertos y recomendaciones de los mejores tours y lugares de nuestra bella Costa Rica y del mundo.\nNos enfocamos en brindar “experiencias viajeras” que ayuden a planificar los mejores viajes, así como, vacaciones inolvidables. \n¡Los esperamos cada jueves a las 4:00pm para que se abrochen el cinturón y disfruten del viaje!',
@@ -125,6 +126,8 @@ const PODCAST_DESCRIPTIONS: { [rssUrl: string]: string } = {
   'https://feeds.captivate.fm/divina-suerte/': 'Divina Suerte',
   'https://feeds.captivate.fm/caravana-radio/': 'Caravana Cultura abre un programa para todos los artistas costarricenses en Amplify Radio 95.5 FM.\nEl espacio es dedicado a nuestra identidad musical.\n¡Demostrando que en Costa Rica abunda la cultura y que esta música expresa toda su diversidad!\nTodos los jueves de 4pm a 6pm podrás escuchar los mejores sonidos del país, así como las novedades nacionales. Se\ncubrirán temas de actualidad en cultura, y habrán invitados especiales que participarán en la programación de sus canciones favoritas.\nEl programa contará con dinámicas interactivas, conversaciones inéditas y anécdotas en donde la actualidad en cultura y novedades musicales, más entrevistas, tendrán un papel importante.',
 };
+
+const getPodcastDescription = (rssUrl: string): string => PODCAST_DESCRIPTIONS[rssUrl] ?? '';
 
 const PODCAST_AUTHORS: { [podcastUrl: string]: Author[] } = {
   // ACTUALES CON AUTORES CONOCIDOS
@@ -360,9 +363,9 @@ const PODCAST_AUTHORS: { [podcastUrl: string]: Author[] } = {
 
   'https://feeds.captivate.fm/el-club-del-disco/': [
     {
-      name: 'Víctor Fernández',
-      description: '',
-      imageUrl: '/assets/placeholder.png',
+      name: 'Víctor Fernández Gutiérrez',
+      description: 'Víctor Fernández Gutiérrez es periodista, editor, docente y melómano. En el 1993, durante su primer viaje a Estados Unidos, se gastó en casetes la plata que le habían dado para comprar ropa: aún los tiene, con sus cajitas originales.\n\nDurante más de 25 años ha contado historias de música, cultura y entretenimiento, entre ellas las que publicó como editor de Viva y Revista Dominical, de La Nación. Actualmente es cronista para CRHoy, profesor de la UCR, productor de pódcast para Grupo Columbia y coproductor y copresentador de \'A Propósito\', en Radio Columbia.',
+      imageUrl: '/assets/autores/VictorFernandez.avif',
       instagramUrl: '',
       status: 'actual',
       podcastName: 'El Club del Disco',
@@ -782,7 +785,7 @@ class RSSService {
           const show: PodcastShow = {
             id: this.generateIdFromUrl(rssUrl.url),
             title: feedData.title,
-            description: PODCAST_DESCRIPTIONS[rssUrl.url] ?? feedData.description,
+            description: getPodcastDescription(rssUrl.url),
             imageUrl: PODCAST_LOCAL_IMAGES[rssUrl.url],
             link: feedData.link,
             rssUrl: rssUrl.url,
@@ -805,7 +808,7 @@ class RSSService {
           const fallbackShow: PodcastShow = {
             id: this.generateIdFromUrl(rssUrl.url),
             title: PODCAST_AUTHORS[rssUrl.url]?.[0]?.podcastName || 'Podcast',
-            description: 'Información temporalmente no disponible',
+            description: getPodcastDescription(rssUrl.url),
             imageUrl: PODCAST_LOCAL_IMAGES[rssUrl.url],
             link: rssUrl.url,
             rssUrl: rssUrl.url,
@@ -931,7 +934,7 @@ class RSSService {
       const basicShow: PodcastShow = {
         id: this.generateIdFromUrl(targetFeed.url),
         title: PODCAST_AUTHORS[targetFeed.url]?.[0]?.podcastName || 'Podcast',
-        description: PODCAST_DESCRIPTIONS[targetFeed.url] ?? 'Cargando descripción...',
+        description: getPodcastDescription(targetFeed.url),
         imageUrl: PODCAST_LOCAL_IMAGES[targetFeed.url],
         link: targetFeed.url,
         rssUrl: targetFeed.url,
@@ -951,7 +954,7 @@ class RSSService {
         const completeShow: PodcastShow = {
           ...basicShow,
           title: feedData.title,
-          description: PODCAST_DESCRIPTIONS[targetFeed.url] ?? feedData.description,
+          description: getPodcastDescription(targetFeed.url),
           author: feedData.author,
           category: feedData.category,
           lastBuildDate: feedData.lastBuildDate
@@ -970,7 +973,7 @@ class RSSService {
       const show: PodcastShow = {
         id: this.generateIdFromUrl(targetFeed.url),
         title: feedData.title,
-        description: PODCAST_DESCRIPTIONS[targetFeed.url] ?? feedData.description,
+        description: getPodcastDescription(targetFeed.url),
         imageUrl: PODCAST_LOCAL_IMAGES[targetFeed.url] || feedData.image,
         link: feedData.link,
         rssUrl: targetFeed.url,
@@ -993,7 +996,7 @@ class RSSService {
         const fallbackShow: PodcastShow = {
           id: this.generateIdFromUrl(targetFeed.url),
           title: PODCAST_AUTHORS[targetFeed.url]?.[0]?.podcastName || 'Podcast',
-          description: 'Información temporalmente no disponible',
+          description: getPodcastDescription(targetFeed.url),
           imageUrl: PODCAST_LOCAL_IMAGES[targetFeed.url],
           link: targetFeed.url,
           rssUrl: targetFeed.url,
