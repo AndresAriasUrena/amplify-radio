@@ -302,7 +302,8 @@ const PODCAST_AUTHORS: { [podcastUrl: string]: Author[] } = {
       instagramUrl: 'https://www.instagram.com/crossfadecr/',
       status: 'actual',
       podcastName: 'Cross Fade',
-      podcastId: ''
+      podcastId: '',
+      hideFromAmplifiers: true
     },
   ],
   
@@ -315,7 +316,8 @@ const PODCAST_AUTHORS: { [podcastUrl: string]: Author[] } = {
       instagramUrl: 'https://www.instagram.com/',
       status: 'actual',
       podcastName: 'Conexion 220',
-      podcastId: ''
+      podcastId: '',
+      hideFromAmplifiers: true
     },
   ],
   'https://feeds.captivate.fm/frecuencia-1111/': [
@@ -1095,7 +1097,7 @@ class RSSService {
       const podcastId = RSSService.generateIdFromUrl(feed.url);
       
       authors.forEach(author => {
-        if (author.status === 'actual') {
+        if (author.status === 'actual' && !author.hideFromAmplifiers) {
           currentAuthors.push({
             ...author,
             podcastId: podcastId // Usar el ID generado dinámicamente

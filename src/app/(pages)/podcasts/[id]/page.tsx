@@ -439,7 +439,7 @@ export default function PodcastDetailPage() {
                         </a>
                       </div>
                       <div className='flex flex-col gap-1'>
-                        {podcast.authors[currentAuthorIndex]?.status === 'actual' ? (
+                        {podcast.authors[currentAuthorIndex]?.status === 'actual' && !podcast.authors[currentAuthorIndex]?.hideFromAmplifiers ? (
                           <Link href={`/amplifiers?author=${encodeURIComponent(podcast.authors[currentAuthorIndex]?.name || '')}`} className='font-lexend font-medium text-lg text-[#C7C7C7] hover:text-[#e4754c] transition-colors cursor-pointer'>
                             {podcast.authors[currentAuthorIndex]?.name || 'Amplifier'}
                           </Link>

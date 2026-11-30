@@ -6,6 +6,8 @@ export interface Author {
   status: 'actual' | 'historial';
   podcastName: string;
   podcastId: string;
+  // Si es true, no aparece en la página de Amplifiers (el podcast sigue visible)
+  hideFromAmplifiers?: boolean;
 }
 
 export interface PodcastShow {
